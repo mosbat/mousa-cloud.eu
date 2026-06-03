@@ -1,271 +1,202 @@
-// cookie-consent.js
+/* cookie-consent.js
+   Strict consent-gated version for EU/GDPR-friendly sites.
+   Default: nothing non-essential runs before explicit opt-in.
+*/
+(() => {
+  'use strict';
 
-(function () {
   const CONSENT_KEY = 'mousaConsentV1';
+  const BANNER_ID = 'cookie-banner';
+  const ACCEPT_ID = 'cookie-accept';
+  const REJECT_ID = 'cookie-reject';
+  const MANAGE_ID = 'cookie-manage';
 
-  // Ensure dataLayer and gtag are defined
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () {
-    window.dataLayer.push(arguments);
+  const state = {
+    consent: null,
+    initialized: false
   };
 
-  // Set default consent (non‑personalized, no cookies)
-  window.gtag('consent', 'default', {
-    'ad_storage': 'denied',           // ← should be denied by default
-    'analytics_storage': 'denied',    // ← should be denied by default
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'wait_for_update': 500
-  });
+  function safeParse(json) {
+    try { return JSON.parse(json); } catch { return null; }
+  }
 
   function getConsent() {
     try {
-      const raw = localStorage.getItem(CONSENT_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
+      return safeParse(sessionStorage.getItem(CONSENT_KEY)) || null;
+    } catch {
       return null;
     }
   }
 
   function setConsent(value) {
+    state.consent = value;
     try {
-      localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
-    } catch (e) {
-      // localStorage might be blocked; fail quietly
+      sessionStorage.setItem(CONSENT_KEY, JSON.stringify(value));
+    } catch {
+      // Ignore storage failures; keep runtime-only consent.
     }
   }
 
-  function updateConsentSignals(accepted) {
-    if (!window.gtag) return;
-    const status = accepted ? 'granted' : 'denied';
-    window.gtag('consent', 'update', {
-      'ad_storage': status,
-      'analytics_storage': status,
-      'ad_user_data': status,
-      'ad_personalization': status
-    });
+  function clearConsent() {
+    state.consent = null;
+    try {
+      sessionStorage.removeItem(CONSENT_KEY);
+    } catch {
+      // Ignore storage failures.
+    }
   }
 
-  function appendScript(src) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = src;
-    document.documentElement.appendChild(script);
-  }
-
-  function loadNonEssentialTags() {
-    // GOOGLE TAG (Ads / conversions)
-    (function loadGoogleTag() {
-      if (window.__mousaGoogleLoaded) return;
-      window.__mousaGoogleLoaded = true;
-
-      const gtagScript = document.createElement('script');
-      gtagScript.async = true;
-      gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18022556253';
-      appendScript(gtagScript.src);     // ← bug: this should be gtagScript, not its .src
-
-      window.gtag('js', new Date());
-      window.gtag('config', 'AW-18022556253');
-    })();
-
-    // TIKTOK PIXEL
-    (function loadTikTokPixel(w, d, t, id) {
-      if (w.__mousaTikTokLoaded) return;
-      w.__mousaTikTokLoaded = true;
-
-      w.TiktokAnalyticsObject = t;
-      var ttq = (w[t] = w[t] || []);
-
-      ttq.methods = [
-        'page', 'track', 'identify', 'instances', 'debug',
-        'on', 'off', 'once', 'ready', 'alias', 'group',
-        'enableCookie', 'disableCookie', 'holdConsent',
-        'revokeConsent', 'grantConsent'
-      ];
-
-      ttq.setAndDefer = function (obj, method) {
-        obj[method] = function () {
-          obj.push([method].concat(Array.prototype.slice.call(arguments, 0)));
-        };
-      };
-
-      for (var i = 0; i < ttq.methods.length; i++) {
-        ttq.setAndDefer(ttq, ttq.methods[i]);
-      }
-
-      ttq.load = function (pixelId, opts) {
-        var url = 'https://analytics.tiktok.com/i18n/pixel/events.js';
-        ttq._i = ttq._i || {};
-        ttq._i[pixelId] = ttq._i[pixelId] || [];
-        ttq._i[pixelId]._u = url;
-        ttq._t = ttq._t || {};
-        ttq._t[pixelId] = +new Date();
-        ttq._o = ttq._o || {};
-        ttq._o[pixelId] = opts || {};
-
-        var script = d.createElement('script');
-        script.type = 'text/javascript';
-        script.async = true;
-        script.src = url + '?sdkid=' + pixelId + '&lib=' + t;
-        script.onerror = function () {
-          console.warn('TikTok Pixel script failed to load:', script.src);
-        };
-
-        var firstScript = d.getElementsByTagName('script')[0];
-        if (firstScript && firstScript.parentNode) {
-          firstScript.parentNode.insertBefore(script, firstScript);
-        } else if (d.head) {
-          d.head.appendChild(script);
-        } else if (d.body) {
-          d.body.appendChild(script);
-        } else {
-          d.documentElement.appendChild(script);
-        }
-      };
-
-      try {
-        ttq.load(id);
-        ttq.page();
-      } catch (e) {
-        console.warn('TikTok Pixel failed to initialize:', e);
-      }
-    })(window, document, 'ttq', 'D6ON94BC77U7PMTO33SG');
-  }
-
-  function loadTrafficGuard() {
-    if (window.__mousaTrafficGuardLoaded) return;
-    window.__mousaTrafficGuardLoaded = true;
-
-    var dataTrafficGuard = (window.dataTrafficGuard = window.dataTrafficGuard || []);
-    dataTrafficGuard.push(['property_group_id', 'tg-g-024494-001']);
-    dataTrafficGuard.push(['event', 'pageview']);
-
-    appendScript('https://tgtag.io/tg.js?pid=tg-g-024494-001');
-
-    // Noscript fallback (always create for JS‑disabled browsers)
-    var noscriptImg = document.createElement('img');
-    noscriptImg.src =
-      'https://p.tgtag.io/event?property_group_id=tg-g-024494-001&event=pageview&no_script=1';
-    noscriptImg.width = 1;
-    noscriptImg.height = 1;
-    noscriptImg.border = 0;
-    noscriptImg.style.display = 'none';
-    (document.body || document.documentElement).appendChild(noscriptImg);
-  }
-
-  function hideBanner() {
-    var banner = document.getElementById('cookie-banner');
-    if (banner) banner.style.display = 'none';
+  function banner() {
+    return document.getElementById(BANNER_ID);
   }
 
   function showBanner() {
-    var banner = document.getElementById('cookie-banner');
-    if (banner) banner.style.display = 'block';
-    wireButtons(); // Re‑attach listeners
+    const el = banner();
+    if (!el) return;
+    el.hidden = false;
+    el.setAttribute('aria-hidden', 'false');
   }
 
-  function applyConsent() {
+  function hideBanner() {
+    const el = banner();
+    if (!el) return;
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+  }
+
+  function applyConsentUI() {
     const consent = getConsent();
-    if (consent?.accepted === true) {
-      loadNonEssentialTags();
+    state.consent = consent;
+
+    if (consent && consent.accepted === true) {
       hideBanner();
-    } else if (consent?.accepted === false) {
-      hideBanner();
-    } else {
-      showBanner();
+      loadNonEssentialServices();
+      return;
     }
+
+    if (consent && consent.accepted === false) {
+      hideBanner();
+      blockNonEssentialServices();
+      return;
+    }
+
+    blockNonEssentialServices();
+    showBanner();
   }
 
-  function wireButtons() {
-    var acceptBtn = document.getElementById('cookie-accept');
-    var rejectBtn = document.getElementById('cookie-reject');
+  function blockNonEssentialServices() {
+    document.documentElement.dataset.consent = 'denied';
 
-    if (acceptBtn) {
-      // Remove any existing listeners to avoid duplicates
-      acceptBtn.removeEventListener('click', acceptClickHandler);
-      acceptBtn.addEventListener('click', acceptClickHandler);
+    if (window.dataLayer && Array.isArray(window.dataLayer)) {
+      window.dataLayer.length = 0;
     }
 
-    if (rejectBtn) {
-      // Remove any existing listeners
-      rejectBtn.removeEventListener('click', rejectClickHandler);
-      rejectBtn.addEventListener('click', rejectClickHandler);
-    }
+    const selectors = [
+      'script[data-non-essential="true"]',
+      'iframe[data-non-essential="true"]',
+      'img[data-non-essential="true"]'
+    ];
 
-    function acceptClickHandler() {
-      setConsent({ accepted: true, ts: new Date().toISOString() });
-      updateConsentSignals(true);
-      loadNonEssentialTags();
-      hideBanner();
-    }
+    selectors.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((node) => node.remove());
+    });
+  }
 
-    function rejectClickHandler() {
-      setConsent({ accepted: false, ts: new Date().toISOString() });
-      updateConsentSignals(false);
-      unloadNonEssentialTags(); // Immediate stop
-      hideBanner();
-    }
+  function loadScript(src, attrs = {}) {
+    return new Promise((resolve, reject) => {
+      if (!src) return reject(new Error('Missing script src'));
+
+      const existing = document.querySelector(`script[src="${CSS.escape(src)}"]`);
+      if (existing) return resolve(existing);
+
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.defer = true;
+      s.dataset.nonEssential = 'true';
+
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) s.setAttribute(k, String(v));
+      });
+
+      s.onload = () => resolve(s);
+      s.onerror = () => reject(new Error(`Failed to load ${src}`));
+
+      document.head.appendChild(s);
+    });
+  }
+
+  async function loadNonEssentialServices() {
+    document.documentElement.dataset.consent = 'granted';
+
+    if (window.__mousaNonEssentialLoaded) return;
+    window.__mousaNonEssentialLoaded = true;
+
+    // Add approved services here ONLY after consent.
+    // Example:
+    // await loadScript('https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX');
+    // window.dataLayer = window.dataLayer || [];
+    // window.gtag = function(){ dataLayer.push(arguments); };
+    // gtag('js', new Date());
+    // gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted' });
+    // gtag('config', 'G-XXXXXXX', { anonymize_ip: true });
+
+    hideBanner();
+  }
+
+  function wireButton(selector, handler) {
+    const el = document.getElementById(selector);
+    if (!el) return;
+    el.replaceWith(el.cloneNode(true));
+    const fresh = document.getElementById(selector);
+    fresh.addEventListener('click', handler);
+  }
+
+  function onAccept() {
+    setConsent({
+      accepted: true,
+      ts: new Date().toISOString()
+    });
+    applyConsentUI();
+  }
+
+  function onReject() {
+    setConsent({
+      accepted: false,
+      ts: new Date().toISOString()
+    });
+    blockNonEssentialServices();
+    hideBanner();
+  }
+
+  function onManage() {
+    clearConsent();
+    blockNonEssentialServices();
+    showBanner();
   }
 
   function init() {
-    loadTrafficGuard();
-    wireButtons();
-    applyConsent();
+    if (state.initialized) return;
+    state.initialized = true;
+
+    // Do not load anything non-essential here.
+    wireButton(ACCEPT_ID, onAccept);
+    wireButton(REJECT_ID, onReject);
+    wireButton(MANAGE_ID, onManage);
+
+    applyConsentUI();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {
     init();
   }
 
   window.mousaCookieConsent = {
-    reset: function () {
-      try {
-        localStorage.removeItem(CONSENT_KEY);
-      } catch (e) {
-        // localStorage might be blocked; fail quietly
-      }
-      showBanner();
-    },
-    get: getConsent
+    get: () => state.consent || getConsent(),
+    reset: onManage,
+    accept: onAccept,
+    reject: onReject
   };
-
-  function unloadNonEssentialTags() {
-    // Google
-    const gtagEl = document.querySelector('script[src*="googletagmanager.com/gtag"]');
-    if (gtagEl) gtagEl.remove();
-
-    // Remove any global gtag‑related flags
-    window.__mousaGoogleLoaded = false;
-
-    // TikTok
-    const ttqEl = document.querySelector('script[src*="tiktok.com/i18n/pixel"]');
-    if (ttqEl) ttqEl.remove();
-
-    // Remove TikTok global setup
-    delete window.TiktokAnalyticsObject;
-    delete window.ttq;
-    window.__mousaTikTokLoaded = false;
-
-    // Clear events queue
-    window.dataLayer = [];
-
-    const commonDomain = window.location.hostname.replace(/^www\./, '');
-    const cookieExpire = 'Thu, 01 Jan 1970 00:00:00 GMT';
-
-    // Google Analytics/Ads (all variants)
-    ['_ga', '_gid', '_gat', '_gcl_au', '_gcl_aw'].forEach(name => {
-      document.cookie = `${name}=; expires=${cookieExpire}; path=/; domain=${commonDomain}; secure; samesite=strict`;
-      document.cookie = `${name}=; expires=${cookieExpire}; path=/; domain=.${commonDomain}; secure; samesite=strict`;
-      document.cookie = `${name}=; expires=${cookieExpire}; path=/; secure; samesite=strict`;
-    });
-
-    // TikTok Pixel
-    ['_tt_enable_cookie', '_ttp', 'tt_webid', 'tt_webid_v2', '_tth_s'].forEach(name => {
-      document.cookie = `${name}=; expires=${cookieExpire}; path=/; domain=${commonDomain}; secure; samesite=strict`;
-      document.cookie = `${name}=; expires=${cookieExpire}; path=/; domain=.${commonDomain}; secure; samesite=strict`;
-      document.cookie = `${name}=; expires=${cookieExpire}; path=/; secure; samesite=strict`;
-    });
-  }
 })();
