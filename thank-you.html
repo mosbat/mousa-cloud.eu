@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank you! - Mousa Cloud Consulting</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f7f9fc;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 40px;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .icon {
+      margin-bottom: 16px;
+      font-size: 48px;
+      color: #4285f4;
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 28px;
+      font-weight: 550;
+      color: #1a1a1a;
+    }
+
+    p {
+      margin: 8px 0;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      text-decoration: none;
+      padding: 10px 20px;
+      background-color: #4285f4;
+      color: white;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      background-color: #3367d6;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      flex: 1;
+    }
+
+    #footer-placeholder {
+      margin-top: auto;
+      width: 100%;
+    }
+  </style>
+
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18022556253"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18022556253');
+  </script>
+
+
+
+  <!-- Google tag (gtag.js) event -->
+  <script>
+    gtag('event', 'conversion_event_submit_lead_form_1', {
+      // <event_parameters>
+    });
+  </script>
+
+</head>
+
+<body>
+  <div class="container">
+    <div class="icon">✅</div>
+    <h1>Thank you!</h1>
+    <p>I have received your information and will get back to you soon.</p>
+    <p>In the meantime, feel free to explore my services or contact me directly.</p>
+    <a href="index.html" class="back-link">Go back to home</a>
+  </div>
+
+  <br>
+
+  <script>
+    fetch('footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer-placeholder').outerHTML = data;
+      });
+  </script>
+
+  <div id="cookie-banner" style="position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;
+            padding:1rem;z-index:9999;display:none;font-size:0.9rem;">
+    <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;
+              gap:0.75rem;align-items:center;">
+      <p style="flex:1;margin:0;">
+        Essential fraud protection (TrafficGuard) runs by default to block bots and click fraud.
+        Non-essential analytics & ads (Google, TikTok) only load if you consent below. See our
+        <a href="privacy-policy.html" style="color:#4ea3ff;">Privacy Policy</a>.
+      </p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button id="cookie-reject" style="background:#444;color:#fff;border:none;padding:0.5rem 1rem;
+                     border-radius:4px;cursor:pointer;">
+          Reject non‑essential
+        </button>
+        <button id="cookie-accept" style="background:#007bff;color:#fff;border:none;padding:0.5rem 1rem;
+                     border-radius:4px;cursor:pointer;">
+          Accept all
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cookie-consent.js"></script>
+
+  <div id="footer-placeholder"></div>
+</body>
+
+</html>

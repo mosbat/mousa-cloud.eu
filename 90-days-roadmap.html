@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>90‑Day Security Roadmap - Mousa Cloud Consulting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0f1c;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #61dafb;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #aaaaaa;
+            font-size: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #61dafb 0%, #3065e0 100%);
+            transform: translateX(-50%);
+            border-radius: 999px;
+        }
+
+        .timeline-item {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            background: #202c40;
+            border: 3px solid #61dafb;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(97, 218, 251, 0.3);
+        }
+
+        .timeline-item.hovered::after {
+            transform: translate(-50%, -50%) scale(1.3);
+            box-shadow: 0 0 15px rgba(97, 218, 251, 0.6);
+        }
+
+        .timeline-item.hovered .timeline-content {
+            box-shadow: 0 0 20px rgba(97, 218, 251, 0.25);
+        }
+
+        .timeline-item.hovered .timeline-content::before {
+            background-color: #61dafb;
+        }
+
+        .timeline-content {
+            position: relative;
+            width: 45%;
+            padding: 1rem 1.2rem;
+            background: #141c2c;
+            border: 1px solid #2a3750;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content::before {
+            content: "";
+            position: absolute;
+            top: 1.5rem;
+            right: -10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background-color: #2a3750;
+            transform: rotate(45deg);
+            transition: background-color 0.3s ease;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: auto;
+            left: -10px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            left: -10px;
+        }
+
+        .timeline-period {
+            font-size: 0.9rem;
+            color: #61dafb;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: #bbbbbb;
+        }
+
+        .timeline-phase {
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 0.85rem;
+            color: #61dafb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Call‑to‑action section (gradient style) */
+        .cta {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .cta a {
+            color: #ecfdf5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cta a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex-direction: row;
+            }
+
+            .timeline-item {
+                margin-left: 40px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 40px);
+            }
+
+            .timeline-content::before {
+                top: 1.5rem;
+                left: -10px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                text-align: left;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            /* Horizontal */
+            align-items: center;
+            /* Vertical */
+            min-height: 200px;
+            /* Container height */
+        }
+    </style>
+
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+
+    <script src="book-call.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="flex-center">
+            <div>
+                <a href="/">
+                    <video autoplay muted>
+                        <source src="resized-logo.mp4" type='video/mp4'>
+                        Your browser does not support the video tag.
+                    </video>
+                </a>
+            </div>
+        </header>
+        <div id="header-placeholder"></div>
+
+        <script>
+            fetch('standalone-header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-placeholder').outerHTML = data;
+
+                    const menuBtn = document.getElementById('menuBtn');
+                    const panel = document.getElementById('mobilePanel');
+
+                    if (menuBtn && panel) {
+                        menuBtn.addEventListener('click', function () {
+                            const open = panel.classList.toggle('show');
+                            menuBtn.setAttribute('aria-expanded', String(open));
+                        });
+                    }
+                });
+        </script>
+        <header>
+            <h1>90‑Day Security Roadmap</h1>
+            <p>Three‑phase plan for companies to strengthen Identity, Logging/Monitoring, and Networking.</p>
+        </header>
+
+        <div class="timeline">
+            <!-- Phase 1: IAM (Days 1–30) -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 1–10</span>
+                    <h2 class="timeline-title">Foundation & Assessment</h2>
+                    <span class="timeline-phase">Phase 1: IAM</span>
+                    <p class="timeline-desc">
+                        Review current identities, access policies, and roles. Identify gaps in least‑privilege,
+                        privileged accounts, and user lifecycle management.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 11–20</span>
+                    <h2 class="timeline-title">IAM Hardening</h2>
+                    <span class="timeline-phase">Phase 1: IAM</span>
+                    <p class="timeline-desc">
+                        Implement least‑privilege permissions, centralize identities, enforce MFA,
+                        and define roles instead of long‑term access keys.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 21–30</span>
+                    <h2 class="timeline-title">Automation & Governance</h2>
+                    <span class="timeline-phase">Phase 1: IAM</span>
+                    <p class="timeline-desc">
+                        Automate access reviews, role rotations, and on‑/off‑boarding. Introduce
+                        audit trails for all identity‑related changes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Phase 2: Logging & Monitoring (Days 31–60) -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 31–40</span>
+                    <h2 class="timeline-title">Logging Infrastructure</h2>
+                    <span class="timeline-phase">Phase 2: Logging & Monitoring</span>
+                    <p class="timeline-desc">
+                        Centralize logs from IAM, workload, and network services. Enable audit trails and activity logs
+                        in the cloud.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 41–50</span>
+                    <h2 class="timeline-title">Alerting & Baselines</h2>
+                    <span class="timeline-phase">Phase 2: Logging & Monitoring</span>
+                    <p class="timeline-desc">
+                        Configure security‑relevant alerts and performance baselines. Define SLOs for log retention and
+                        query latency.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 51–60</span>
+                    <h2 class="timeline-title">SIEM & Dashboards</h2>
+                    <span class="timeline-phase">Phase 2: Logging & Monitoring</span>
+                    <p class="timeline-desc">
+                        Integrate key logs into a SIEM or managed security service. Build dashboards for IAM activity,
+                        failed logins, and resource changes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Phase 3: Networking & Monitoring (Days 61–90) -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 61–70</span>
+                    <h2 class="timeline-title">Secure Networking Design</h2>
+                    <span class="timeline-phase">Phase 3: Networking & Monitoring</span>
+                    <p class="timeline-desc">
+                        Review VPCs, subnets, firewalls, and routing. Enforce micro‑segmentation and least‑privilege
+                        access between services.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 71–80</span>
+                    <h2 class="timeline-title">Traffic Monitoring & Inspection</h2>
+                    <span class="timeline-phase">Phase 3: Networking & Monitoring</span>
+                    <p class="timeline-desc">
+                        Enable flow logs, packet inspection, and WAF/CDN security controls. Correlate traffic anomalies
+                        with user and resource activity.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-period">Days 81–90</span>
+                    <h2 class="timeline-title">End‑to‑End Security Review</h2>
+                    <span class="timeline-phase">Phase 3: Networking & Monitoring</span>
+                    <p class="timeline-desc">
+                        Run penetration tests, security reviews, and incident response drills. Refine policies, alerts,
+                        and playbooks.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to action (same style as your example) -->
+        <div class="cta">
+            <p><strong>Want to apply this roadmap to YOUR environment?</strong></p>
+            <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+            <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+            <a class="book-call" href=""
+                onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-mousa-cloud-consulting/30min'}); return false;"
+                style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: #007bff; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,123,255,0.3); transition: all 0.3s ease; font-size: 14px; min-height: 48px;"
+                onmouseover="this.style.boxShadow='0 6px 18px rgba(0,123,255,0.4)'; this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.boxShadow='0 4px 12px rgba(0,123,255,0.3)'; this.style.transform='translateY(0)'">
+                Click here 👉 to book a quick meeting!
+            </a>
+        </div>
+
+
+
+
+        <script>
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-placeholder').outerHTML = data;
+                });
+        </script>
+
+        <div id="cookie-banner" style="position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;
+            padding:1rem;z-index:9999;display:none;font-size:0.9rem;">
+            <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;
+              gap:0.75rem;align-items:center;">
+                <p style="flex:1;margin:0;">
+                    Essential fraud protection (TrafficGuard) runs by default to block bots and click fraud.
+                    Non-essential analytics & ads (Google, TikTok) only load if you consent below. See our
+                    <a href="privacy-policy.html" style="color:#4ea3ff;">Privacy Policy</a>.
+                </p>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button id="cookie-reject" style="background:#444;color:#fff;border:none;padding:0.5rem 1rem;
+                     border-radius:4px;cursor:pointer;">
+                        Reject non‑essential
+                    </button>
+                    <button id="cookie-accept" style="background:#007bff;color:#fff;border:none;padding:0.5rem 1rem;
+                     border-radius:4px;cursor:pointer;">
+                        Accept all
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="common.js"></script>
+
+        <script src="cookie-consent.js"></script>
+
+
+        <div id="footer-placeholder"></div>
+    </div>
+
+
+</body>
+
+</html>

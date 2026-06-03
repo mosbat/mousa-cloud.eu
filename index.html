@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.mousa-cloud.com/#organization",
+  "name": "Mousa Cloud Consulting",
+  "description": "CCSP-certified AWS cloud security, AI governance consulting",
+  "url": "https://www.mousa-cloud.com",
+  "logo": "https://www.mousa-cloud.com/mcc-logo.jpg",
+  "areaServed": [
+  "United States", "US",
+  "Singapore", "SG", 
+  "Saudi Arabia", "SA",
+  "Hong Kong", "HK",
+  "Japan", "JP"
+],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Consulting",
+    "email": "contact@mousa-cloud.com"
+  }
+}
+</script>
+
+  <title>Mousa Cloud Consulting - Home</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #121212;
+      /* Dark background color */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    #profile-container {
+      text-align: center;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 80%;
+      /* Adjust the maximum width as needed */
+    }
+
+    #profile-picture {
+      border-radius: 50%;
+      width: 100%;
+      /* Make the image responsive to its container */
+      max-width: 200px;
+      /* Set a maximum width to prevent excessive growth */
+      height: auto;
+      /* Maintain the aspect ratio */
+      margin-top: 20px;
+      /* Adjust the margin as needed */
+    }
+
+    #site-qr {
+      width: 100%;
+      /* Make the image responsive to its container */
+      max-width: 200px;
+      /* Set a maximum width to prevent excessive growth */
+      height: auto;
+      /* Maintain the aspect ratio */
+      margin-top: 20px;
+      /* Adjust the margin as needed */
+    }
+
+    h1 {
+      color: #007BFF;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section h2 {
+      color: #007BFF;
+      margin-bottom: 10px;
+    }
+
+    .section a {
+      display: block;
+      margin-bottom: 15px;
+      text-decoration: none;
+      color: #007BFF;
+    }
+
+    .section img {
+      max-width: 100px;
+      max-height: 100px;
+      margin-bottom: 8px;
+    }
+
+    .section p {
+      margin-bottom: 10px;
+      /* Added margin for separation */
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    input,
+    textarea,
+    button {
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    nav {
+      margin-top: 20px;
+    }
+
+    nav a {
+      display: inline-block;
+      margin-right: 10px;
+      color: #007BFF;
+      text-decoration: none;
+      padding: 5px;
+      border-bottom: 2px solid transparent;
+      transition: border-bottom 0.3s;
+    }
+
+    nav a:hover {
+      border-bottom: 2px solid #007BFF;
+    }
+
+    .socials-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 50px;
+      /* Adjust the icon size as needed */
+      height: 50px;
+      /* Adjust the icon size as needed */
+      margin: 0 10px;
+      /* Adjust the margin between icons as needed */
+    }
+
+    .donate-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .donate-button {
+      background-color: #FF4500;
+      /* Adjust the color as needed */
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .donate-button:hover {
+      background-color: #D44000;
+      /* Adjust the hover color as needed */
+    }
+
+
+    /* Modal styles */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #888;
+      max-width: 80%;
+      /* Adjust the maximum width as needed */
+      text-align: center;
+      position: relative;
+      width: auto;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .center {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    th,
+    td {
+      padding: 15px;
+      border: 1px solid black;
+    }
+
+
+
+    ul {
+
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      opacity: 0;
+      transform: translateX(100px);
+      /* Move the item to the right initially */
+      transition: opacity 1s ease, transform 1s ease;
+      margin-bottom: 10px;
+    }
+
+    .show-item {
+      opacity: 1;
+      transform: translateX(0);
+      /* Move to original position */
+    }
+
+    /* Optional: Add a delay between each item */
+    li:nth-child(1) {
+      transition-delay: 0s;
+    }
+
+    li:nth-child(2) {
+      transition-delay: 0.3s;
+    }
+
+    li:nth-child(3) {
+      transition-delay: 0.6s;
+    }
+
+    li:nth-child(4) {
+      transition-delay: 0.9s;
+    }
+
+    li:nth-child(5) {
+      transition-delay: 1.2s;
+    }
+
+    .faq-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .faq-question {
+      background-color: #007BFF;
+      color: white;
+      padding: 15px;
+      margin: 5px 0;
+      cursor: pointer;
+      border: 1px solid #007BFF;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .faq-answer {
+      background-color: #f1f1f1;
+      padding: 10px 15px;
+      margin: 0 0 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      display: none;
+      /* Hide the answer by default */
+    }
+
+    .faq-question:hover {
+      background-color: #0056b3;
+    }
+
+    .carousel {
+      position: relative;
+      max-width: 500px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-item {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: auto;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 90%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      transform: translateY(-50%);
+    }
+
+    .carousel-controls button {
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .carousel-controls button:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .scenario-box {
+      margin: 1rem 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .scenario-title {
+      padding: 1rem;
+      background: #f8f9fa;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+
+    .scenario-title:hover {
+      background: #e9ecef;
+    }
+
+    .scenario-content {
+      padding: 1rem;
+    }
+
+    .scenario-content h4 {
+      color: #007bff;
+      margin-top: 0.5rem;
+    }
+
+    .scenario-content p {
+      line-height: 1.5;
+      color: #000;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .prices-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+    }
+
+    .prices-table th,
+    .prices-table td {
+      padding: clamp(0.75rem, 2.5vw, 1rem) 0.75rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    .prices-table th {
+      background: #f8f9fa;
+      font-weight: 600;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .prices-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .scenario-content ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .scenario-content li {
+      color: #000;
+      opacity: 1;
+      transform: none;
+      display: list-item;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-title {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .badge-new {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: #e7f5ff;
+      color: #0b5cab;
+      line-height: 1;
+    }
+
+    @media (max-width: 480px) {
+      .prices-table {
+        font-size: 0.8rem;
+      }
+    }
+
+    .hero-trust-line {
+      margin: 0 auto 14px;
+      max-width: 760px;
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #5f6b7a;
+    }
+  
+/* Mobile-friendly enhancements */
+html, body {
+  overflow-x: hidden;
+}
+body {
+  width: 100%;
+}
+img, svg, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+.container,
+.wrapper,
+.section-inner,
+.hero-inner,
+.content-wrap,
+.grid,
+.cards,
+.card-grid,
+.pricing-grid,
+.services-grid,
+.results-grid,
+.case-grid,
+.footer-grid {
+  min-width: 0;
+}
+@media (max-width: 1024px) {
+  .grid,
+  .cards,
+  .card-grid,
+  .pricing-grid,
+  .services-grid,
+  .results-grid,
+  .case-grid,
+  .footer-grid,
+  .hero-grid,
+  .two-column,
+  .three-column {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  section {
+    scroll-margin-top: 88px;
+  }
+  .container,
+  .wrapper,
+  .section-inner,
+  .hero-inner,
+  .content-wrap {
+    width: min(100% - 1.5rem, 1200px) !important;
+    margin-inline: auto;
+  }
+  .hero,
+  .section,
+  .services,
+  .results,
+  .pricing,
+  .faq,
+  .contact,
+  .footer {
+    padding-inline: 0 !important;
+  }
+  .hero {
+    padding-top: clamp(5.5rem, 10vw, 7rem) !important;
+  }
+  h1 {
+    font-size: clamp(2rem, 8vw, 3rem) !important;
+    line-height: 1.08 !important;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 6vw, 2.2rem) !important;
+  }
+  h3 {
+    font-size: clamp(1.15rem, 4.8vw, 1.4rem) !important;
+  }
+  p, li, a, button, input, textarea {
+    font-size: max(1rem, 16px);
+  }
+  .hero-copy,
+  .hero-content,
+  .hero-text,
+  .section-copy,
+  .lead,
+  .subtitle {
+    max-width: 100% !important;
+  }
+  .cta-group,
+  .button-row,
+  .hero-actions,
+  .nav-actions,
+  .chip-row,
+  .stat-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+  .cta-group > *,
+  .button-row > *,
+  .hero-actions > *,
+  .nav-actions > * {
+    width: 100%;
+  }
+  .btn,
+  button,
+  [type="button"],
+  [type="submit"],
+  .button,
+  .cta {
+    min-height: 44px;
+    width: 100%;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  pre, code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  [class*="grid"],
+  [class*="columns"],
+  [class*="split"] {
+    gap: 1rem !important;
+  }
+}
+@media (max-width: 480px) {
+  .container,
+  .wrapper,
+  .section-inner,
+  .hero-inner,
+  .content-wrap {
+    width: min(100% - 1rem, 1200px) !important;
+  }
+  .card,
+  .service-card,
+  .result-card,
+  .pricing-card,
+  .faq-item,
+  .panel {
+    padding: 1rem !important;
+  }
+  .badge,
+  .pill,
+  .tag {
+    white-space: normal !important;
+  }
+}
+
+</style>
+
+  <script src="book-call.js" defer></script>
+
+  <script src="js/calendly-widget.js" defer></script>
+
+</head>
+
+<body>
+  <noscript>
+    <div
+      style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(233, 7, 7, 0.7); color: white; padding: 20px; border-radius: 10px;">
+      <p><strong>JavaScript is disabled in your browser.</strong></p>
+      <p>Please enable JavaScript to view this page correctly.</p>
+    </div>
+  </noscript>
+
+  <div id="profile-container" style="width:fit-content;">
+    <img id="site-qr" src="qr-code.png" alt="site-url-qr-code" />
+    <header class="logo-video-container"
+      style="width: 100%; max-width: 400px; margin: 0 auto 1rem auto; overflow: hidden; border-radius: 8px;">
+      <div class="logo-video"
+        style="position: relative; width: 100%; padding-bottom: 56.25%; /* 16:9 aspect ratio */ height: 0;">
+        <video autoplay muted loop playsinline
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+          <source src="resized-logo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </header>
+
+    <div id="header-placeholder"></div>
+
+    <script>
+      fetch('standalone-header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('header-placeholder').outerHTML = data;
+
+          const menuBtn = document.getElementById('menuBtn');
+          const panel = document.getElementById('mobilePanel');
+
+          if (menuBtn && panel) {
+            menuBtn.addEventListener('click', function () {
+              const open = panel.classList.toggle('show');
+              menuBtn.setAttribute('aria-expanded', String(open));
+            });
+          }
+        });
+    </script>
+
+    <p style="margin-top: 10px;">
+      <a href="about-me.html"
+        style="background: #007BFF; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600;"
+        target="_blank">Learn
+        More About Me
+        <i class="fas fa-external-link-alt"></i></a>
+    </p>
+    <h3>Certified Cloud Security Professional (CCSP) & AWS Solutions Architect</h3>
+    <h3>Cloud security specialist for regulated industries</h3>
+    <b>
+      <h2><em>Empowering Your Business with Tailored IT Consulting in Cloud and Cybersecurity</em></h2>
+      <h2><em><a href="ethics.html" target="_blank">Upholding Ethics and Integrity in Technology: A Commitment to
+            Moral Values <i class="fas fa-external-link-alt"></i></a></em></h2>
+
+      <br>
+    </b>
+    <hr>
+    <p><b style="color: #121212;">
+        <br>
+        I help CTOs and security teams harden AWS, reduce cloud risk, and cut costs by 20-40%.<br>
+        <br>
+        I align AI security work with NIST AI RMF and emerging AI regulations, including the EU AI Act where
+        applicable.<br>
+        <br>
+      </b></p>
+
+    <p class="hero-trust-line">
+      UK-based, serving US companies remotely with EST-friendly scheduling and USD pricing.
+    </p>
+    <b><a class="book-call" href="#calendly-book">👉 Book Free Discovery Call</a></b>
+    <hr>
+    <details class="scenario-box">
+      <summary class="scenario-title" style="
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.15em;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 12px rgba(0,123,255,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(0,123,255,0.2)';"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,123,255,0.1)';">
+        <span style="display: inline-block; margin-right: 0.5rem;">🔒</span>
+        Who is this for?
+      </summary>
+      <div class="scenario-content" style="
+    padding: 1.5rem;
+    border-top: 1px solid #dee2e6;
+    background: linear-gradient(135deg, #fdfefe 0%, #f8f9fa 100%);
+    border-radius: 0 0 12px 12px;
+  ">
+        <ul style="
+      margin: 0.5rem 0 0 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+      font-size: 0.98em;
+      color: #495057 !important;
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+      display: block !important;
+    ">
+          <li style="
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+        visibility: visible !important;
+        display: block !important;
+        margin-bottom: 0.75rem;
+        color: #495057 !important;
+        padding-left: 2rem;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0%, transparent 1.5rem, #007bff 1.5rem, #007bff 1.8rem, transparent 1.8rem);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        font-weight: 500;
+      ">Teams preparing for SOC 2, ISO 27001, GDPR, or similar compliance requirements.</li>
+          <li style="
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+        visibility: visible !important;
+        display: block !important;
+        margin-bottom: 0.75rem;
+        color: #495057 !important;
+        padding-left: 2rem;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0%, transparent 1.5rem, #28a745 1.5rem, #28a745 1.8rem, transparent 1.8rem);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        font-weight: 500;
+      ">Companies adopting GenAI and needing guardrails, secure architecture, and practical AI governance.</li>
+          <li style="
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+        visibility: visible !important;
+        display: block !important;
+        margin-bottom: 0;
+        color: #495057 !important;
+        padding-left: 2rem;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0%, transparent 1.5rem, #17a2b8 1.5rem, #17a2b8 1.8rem, transparent 1.8rem);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        font-weight: 500;
+      ">Startups and growing businesses that want senior security expertise without big-firm overhead.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="scenario-box">
+      <summary class="scenario-title" style="
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.15em;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 12px rgba(0,123,255,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(0,123,255,0.2)';"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,123,255,0.1)';">
+        <span style="display: inline-block; margin-right: 0.5rem;">🔒</span>
+        Why work with me?
+      </summary>
+      <div class="scenario-content" style="
+    padding: 1.5rem;
+    border-top: 1px solid #dee2e6;
+    background: linear-gradient(135deg, #fdfefe 0%, #f8f9fa 100%);
+    border-radius: 0 0 12px 12px;
+  ">
+        <p style="
+      line-height: 1.6; 
+      margin-bottom: 1rem;
+      color: #495057;
+      font-size: 1rem;
+    ">
+          Hands-on AWS security expert (CCSP + 7+ years)
+        </p>
+        <p style="
+      line-height: 1.6; 
+      margin-bottom: 1rem;
+      color: #495057;
+      font-size: 1rem;
+    ">
+          AI security training: ISC2 “AI Security: Managing Overconfidence”, “Planning for Secure by Design AI”, and
+          “Aligning with Global AI Regulations”. Skip big-firm overhead:
+        </p>
+        <ul style="
+      margin: 0.5rem 0 0 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+      font-size: 0.98em;
+      color: #495057 !important;
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+      display: block !important;
+    ">
+          <li style="
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+        visibility: visible !important;
+        display: block !important;
+        margin-bottom: 0.75rem;
+        color: #495057 !important;
+        padding-left: 2rem;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0%, transparent 1.5rem, #007bff 1.5rem, #007bff 1.8rem, transparent 1.8rem);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        font-weight: 500;
+      ">No bureaucracy or management layers</li>
+          <li style="
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+        visibility: visible !important;
+        display: block !important;
+        margin-bottom: 0.75rem;
+        color: #495057 !important;
+        padding-left: 2rem;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0%, transparent 1.5rem, #28a745 1.5rem, #28a745 1.8rem, transparent 1.8rem);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        font-weight: 500;
+      ">Direct expertise, no overhead costs</li>
+          <li style="
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+        visibility: visible !important;
+        display: block !important;
+        margin-bottom: 0;
+        color: #495057 !important;
+        padding-left: 2rem;
+        position: relative;
+        background: linear-gradient(90deg, transparent 0%, transparent 1.5rem, #17a2b8 1.5rem, #17a2b8 1.8rem, transparent 1.8rem);
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        font-weight: 500;
+      ">Flexible, outcome-focused engagements</li>
+        </ul>
+      </div>
+    </details>
+    <hr>
+    <section id="results"
+      style="background: #f8f9fa; padding: clamp(1.5rem, 5vw, 3rem); margin: clamp(1rem, 4vw, 2rem) 0; border-radius: 12px; border-left: 5px solid #007BFF;">
+      <div style="max-width: 100%; margin: 0 auto;">
+        <h2 style="color: #121212; text-align: center; margin-bottom: 10px;">Real Results for Cloud Security Teams</h2>
+        <p style="color: #666; text-align: center; font-size: 18px; margin-bottom: 40px;">Proven outcomes from
+          enterprise-scale cloud security projects</p>
+
+        <p>
+          For a deeper look at how I think through messy real-world environments, see my
+          <a href="https://blog.mousa-cloud.com/case-studies/how-id-help-a-messy-mid-saas-company-pass-audit-without-slowing-performance/"
+            target="_blank" rel="noopener">
+            AWS SaaS security case study
+          </a>.
+        </p>
+
+        <div id="results-grid"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+
+          <!-- PCI Compliance -->
+          <div
+            style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 4px solid #28a745;">
+            <h3 style="color: #28a745; margin: 0 0 12px 0; font-size: 20px;">PCI Compliance Achieved</h3>
+            <p style="color: #333; line-height: 1.6; margin: 0;">Led PCI-DSS compliance program for high-volume payments
+              platform, implementing controls and monitoring that maintained continuous compliance through multiple
+              audits.</p>
+          </div>
+
+          <!-- IAM Migration -->
+          <div
+            style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 4px solid #007BFF;">
+            <h3 style="color: #007BFF; margin: 0 0 12px 0; font-size: 20px;">50K+ Account IAM Migration</h3>
+            <p style="color: #333; line-height: 1.6; margin: 0;">Engineered custom migration tools that transferred
+              50,000+ user accounts to new SaaS IAM platform in production environment—completed under aggressive
+              timeline with zero downtime.</p>
+          </div>
+
+          <!-- Alerts & Monitoring -->
+          <div
+            style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 4px solid #17a2b8;">
+            <h3 style="color: #17a2b8; margin: 0 0 12px 0; font-size: 20px;">Proactive Error Detection</h3>
+            <p style="color: #333; line-height: 1.6; margin: 0;">Built real-time alerting system on new SaaS IAM
+              platform to automatically detect and prioritize missing/problematic accounts, reducing manual remediation
+              by 70%.</p>
+          </div>
+
+          <!-- SOC2 Controls -->
+          <div
+            style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 4px solid #ffc107;">
+            <h3 style="color: #ffc107; margin: 0 0 12px 0; font-size: 20px;">SOC 2 Controls Designed</h3>
+            <p style="color: #333; line-height: 1.6; margin: 0;">Authored and proposed targeted SOC 2 controls
+              addressing critical gaps in access management and monitoring, adopted into compliance roadmap.</p>
+          </div>
+
+          <!-- API Key Security -->
+          <div
+            style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-top: 4px solid #dc3545;">
+            <h3 style="color: #dc3545; margin: 0 0 12px 0; font-size: 20px;">API Key Risk Reduction</h3>
+            <p style="color: #333; line-height: 1.6; margin: 0;">Implemented automated API key governance reducing
+              unauthorized access risk across 200+ services—cut exposure surface by 85%.</p>
+          </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <a class="book-call" href="#calendly-book"
+            style="background: linear-gradient(135deg, #007BFF, #0056b3); color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 18px; box-shadow: 0 6px 20px rgba(0,123,255,0.3); display: inline-block; transition: all 0.3s;">
+            Book Free Discovery Call → See Your Risk Reduction Path
+          </a>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:#666;">
+        The examples and results described on this site are illustrative and based on past client projects.
+        They do not guarantee identical outcomes for future engagements. All security and compliance advice is
+        provided on an advisory basis only and does not replace formal legal counsel.
+      </p>
+    </section>
+
+    <details class="scenario-box">
+      <summary class="scenario-title">Lengthy, Painful Access Audits</summary>
+      <div class="scenario-content">
+        <h4>Problem</h4>
+        <p>Security teams waste hours collecting evidence on provisioning/de-provisioning permissions and justifying PAM
+          actions—especially for privileged accounts—leading to compliance delays and breach risks.</p>
+
+        <h4>Solution</h4>
+        <p>Shift from Discretionary Access Control (DAC) to Role-Based Access Control (RBAC) with structured logging.
+          Initial effort yields massive long-term savings (e.g., 50% audit time) and prevents breaches via automated
+          justification reports.</p>
+      </div>
+    </details>
+
+    <details class="scenario-box">
+      <summary class="scenario-title">Skyrocketing AWS Bills from 24/7 Compute</summary>
+      <div class="scenario-content">
+        <h4>Problem</h4>
+        <p>Unpredictable transaction volumes tempt over-provisioning EC2 instances that run 24/7, inflating costs far
+          beyond ROI—while still risking crashes from sudden spikes.</p>
+
+        <h4>Solution</h4>
+        <p>Migrate to serverless (Lambda/Fargate) for on-demand scaling during peaks. Collect usage data in parallel to
+          forecast patterns, then optimize for 30-50% further savings without downtime.</p>
+      </div>
+    </details>
+
+    <details class="scenario-box">
+      <summary class="scenario-title">Multi-Jurisdiction Compliance Nightmares</summary>
+      <div class="scenario-content">
+        <h4>Problem</h4>
+        <p>Software-level granularity fails when regulations (e.g., GDPR) demand data residency in specific
+          jurisdictions, causing scalability issues, high costs, and dev team overload.</p>
+
+        <h4>Solution</h4>
+        <p>Architect via Availability Zones grouped by rules (e.g., EU-only zones). Build jurisdiction-agnostic apps
+          with infrastructure-level controls—no code changes needed per region.</p>
+      </div>
+    </details>
+
+    <details class="scenario-box">
+      <summary class="scenario-title">Where AI goes wrong today</summary>
+      <div class="scenario-content">
+        <h4>Problem</h4>
+        <ul>
+          <li>Engineers paste code and customer data into GenAI tools with no guardrails.</li>
+          <li>No clear AI acceptable-use policy, leaving Legal and Security exposed.</li>
+          <li>New AI features ship without secure-by-design review of LLMs, data stores, and APIs.</li>
+        </ul>
+
+        <h4>Solution</h4>
+        <p>I help you put guardrails around GenAI, secure AI architectures, and align policies with global AI
+          regulations.</p>
+      </div>
+    </details>
+
+
+    <h1>Services</h1>
+    <p style="color:#495057; max-width:800px; line-height:1.6; margin:0 auto 1.5rem auto;">
+      Focused cloud security and migration services for teams that need stronger AWS security, lower risk, and better
+      architectural decisions.
+    </p>
+
+    <h3 class="service-title">
+      AWS Security & Cloud Architecture
+    </h3>
+
+    <div class="services-grid" style="
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+">
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #ea00ff;
+    box-shadow: 0 4px 12px rgba(0,123,255,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="cloud-migration-services.html">
+          <h3 style="color: #ea00ff; margin: 0 0 0.75rem 0; font-size: 1.25rem;">Migration Readiness Assessment</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Security-focused gap analysis & cloud migration roadmap. Workshop + report + strategy call.
+          </p>
+          <div style="font-weight: 600; color: #ea00ff; font-size: 1.1rem;">
+            From USD 3,500
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #007BFF;
+    box-shadow: 0 4px 12px rgba(0,123,255,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="cloud-security-audits-advisory.html">
+          <h3 style="color: #007BFF; margin: 0 0 0.75rem 0; font-size: 1.25rem;">Cloud Security Audit</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            10-day review of IAM, storage, and threat detection controls with written findings and a practical
+            remediation
+            roadmap.
+          </p>
+          <div style="font-weight: 600; color: #007BFF; font-size: 1.1rem;">
+            From USD 5,000
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #28a745;
+    box-shadow: 0 4px 12px rgba(40,167,69,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="cloud-migration-services.html">
+          <h3 style="color: #28a745; margin: 0 0 0.75rem 0; font-size: 1.25rem;">Secure Cloud Data Migration</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Secure migration of business data to AWS or multi-cloud environments with planning, encryption, integrity
+            checks, validation, and cutover support.
+          </p>
+          <div style="font-weight: 600; color: #28a745; font-size: 1.1rem;">
+            From USD 7,500
+          </div>
+        </a>
+      </div>
+
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #17a2b8;
+    box-shadow: 0 4px 12px rgba(23,162,184,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="cloud-security-audits-advisory.html">
+          <h3 style="color: #17a2b8; margin: 0 0 0.75rem 0; font-size: 1.25rem;">Cloud Architecture & Design Review</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Review and design of secure, scalable AWS architecture covering networking, IAM, data, resiliency, and cost
+            optimization.
+          </p>
+          <div style="font-weight: 600; color: #17a2b8; font-size: 1.1rem;">
+            From USD 7,000
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #ffc107;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="compliance-governance.html">
+          <h3 style="color: #b8860b; margin: 0 0 0.75rem 0; font-size: 1.25rem;">Compliance Readiness Assessment</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Cloud compliance review for SOC 2, ISO 27001, GDPR, and similar frameworks, with gap analysis and
+            prioritized
+            next steps.
+          </p>
+          <div style="font-weight: 600; color: #b8860b; font-size: 1.1rem;">
+            From USD 8,000
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <p style="margin-top:1rem;">
+      <a class="book-call" href="#calendly-book"
+        style="background:#007BFF; color:white; padding:12px 24px; border-radius:30px; text-decoration:none; font-weight:600; display:inline-block;">
+        Book a free 30-minute discovery call
+      </a>
+    </p>
+
+    <h3 class="service-title">
+      AI Security & Governance
+      <span class="badge-new">Now available</span>
+    </h3>
+
+    <div class="services-grid" style="
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+">
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #0749ff;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="ai-governance.html">
+          <h3 style="color: #0749ff; margin: 0 0 0.75rem 0; font-size: 1.25rem;">GenAI Security &amp; Data Protection
+            Assessment</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Map GenAI usage, find data leaks &amp; prompt injection risks, deliver prioritized fixes aligned with NIST
+            AI
+            RMF.
+          </p>
+          <div style="font-weight: 600; color: #0749ff; font-size: 1.1rem;">
+            From USD 6,000
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #b907ff;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.1);
+    transition: all 0.3s ease;
+  ">
+
+        <a href="ai-governance-2services.html">
+          <h3 style="color: #b907ff; margin: 0 0 0.75rem 0; font-size: 1.25rem;">AI Use Policy &amp; Governance Starter
+            Pack</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            AI acceptable-use policy, vendor approval workflow, and ownership model aligned with global AI regulations.
+          </p>
+          <div style="font-weight: 600; color: #b907ff; font-size: 1.1rem;">
+            From USD 4,000
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #ff0707;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="ai-governance.html">
+          <h3 style="color: #ff0707; margin: 0 0 0.75rem 0; font-size: 1.25rem;">Cloud &amp; AI Architecture Hardening
+            Review</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Secure-by-design review of LLMs, vector stores, APIs, and data pipelines with IAM, encryption, and
+            monitoring
+            controls.
+          </p>
+          <div style="font-weight: 600; color: #ff0707; font-size: 1.1rem;">
+            From USD 6,000
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #ff078f;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="ai-governance-2services.html">
+          <h3 style="color: #ff078f; margin: 0 0 0.75rem 0; font-size: 1.25rem;">AI Security &amp; Governance Advisor
+            (Retainer)</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Monthly advisory for CTO/CISO/GC on new AI use cases, vendors, and regulations with policy updates.
+          </p>
+          <div style="font-weight: 600; color: #ff078f; font-size: 1.1rem;">
+            From USD 3,000/month
+          </div>
+        </a>
+      </div>
+
+      <div class="service-card" style="
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid #053a10;
+    box-shadow: 0 4px 12px rgba(255,193,7,0.1);
+    transition: all 0.3s ease;
+  ">
+        <a href="ai-governance.html">
+          <h3 style="color: #053a10; margin: 0 0 0.75rem 0; font-size: 1.25rem;">48-Hour GenAI Risk Snapshot</h3>
+          <p style="color: #495057; line-height: 1.6; margin-bottom: 1rem;">
+            Fast workshop + report with top 5 AI risks and 3 fastest fixes to kickstart your AI security program.
+          </p>
+          <div style="font-weight: 600; color: #053a10; font-size: 1.1rem;">
+            USD 1,500
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <p style="margin-top:1rem;">
+      <a class="book-call" href="#calendly-book"
+        style="background:#007BFF; color:white; padding:12px 24px; border-radius:30px; text-decoration:none; font-weight:600; display:inline-block;">
+        Book a free 30-minute discovery call
+      </a>
+    </p>
+
+    <style>
+      .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 123, 255, 0.16) !important;
+      }
+
+      @media (max-width: 768px) {
+        .services-grid {
+          grid-template-columns: 1fr !important;
+          gap: 1rem !important;
+        }
+      }
+    </style>
+
+    <hr>
+    <h1>Free Quick Self Assessments</h1>
+    <span style="font-size: 2em; display: inline-block;">👉</span>
+    <a href="cloud-quick-assessment.html" target="_blank" rel="noopener noreferrer">📋 Cloud Security Quick
+      Assessment
+      <i class="fas fa-external-link-alt"></i></a>
+    <hr>
+    <span style="font-size: 2em; display: inline-block;">👉</span>
+    <a href="compliance-readiness-assessment.html" target="_blank" rel="noopener noreferrer">📋 Compliance Readiness
+      Assessment
+      <i class="fas fa-external-link-alt"></i></a>
+    <hr>
+    <span style="font-size: 2em; display: inline-block;">👉</span>
+    <a href="90-days-roadmap.html" target="_blank" rel="noopener noreferrer">📋 90 Days security Roadmap
+      <i class="fas fa-external-link-alt"></i>
+    </a>
+    <hr>
+    <span style="font-size: 2em; display: inline-block;">👉</span>
+    <a href="ai-security-assessment.html" target="_blank" rel="noopener noreferrer">🤖 AI Security & Governance Quick
+      Assessment
+      <i class="fas fa-external-link-alt"></i>
+    </a>
+    <hr>
+    <span style="font-size: 2em; display: inline-block;">👉</span>
+    <a href="quantum-readiness.html" target="_blank" rel="noopener noreferrer">⚛️ Quantum Computing Readiness<i
+        class="fas fa-external-link-alt"></i>
+    </a>
+    <hr>
+    <section id="expert-insights" style="margin:32px 0 0; padding:0;">
+      <div style="max-width:1100px; margin:0 auto; padding:0 24px;">
+        <div
+          style="background:linear-gradient(180deg, rgba(1,105,111,.06), rgba(1,105,111,.02)); border:1px solid rgba(1,105,111,.18); border-radius:20px; padding:28px; box-shadow:0 10px 28px rgba(15,54,56,.08);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+            <div style="max-width:700px;">
+              <div
+                style="display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:#01696f; margin-bottom:10px;">
+                Still evaluating the fit?</div>
+              <h2 style="margin:0 0 10px; font-size:28px; line-height:1.15; color:#1f1f1f;">Read practical insights
+                before you decide.</h2>
+              <p style="margin:0; font-size:16px; line-height:1.7; color:#4f4b43; max-width:68ch;">If you want a better
+                sense of how I think about cloud security, PCI, and AI governance, explore a few short articles that
+                explain my approach with real-world examples.</p>
+
+              <p>
+                Start with this in-depth SaaS AWS security case study:
+              </p>
+              <a href="https://blog.mousa-cloud.com/case-studies/how-id-help-a-messy-mid-saas-company-pass-audit-without-slowing-performance/"
+                target="_blank" rel="noopener" style="color:#0b63ff; text-decoration:underline;">
+                How I’d help a messy mid-size SaaS pass an audit without slowing performance (case study)
+              </a>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:220px;">
+              <a href="https://blog.mousa-cloud.com" target="_blank"
+                style="display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:12px; background:#01696f; color:#ffffff; text-decoration:none; font-weight:700; font-size:15px; line-height:1; border:1px solid #01696f; box-shadow:0 8px 18px rgba(1,105,111,.18); transition:transform .15s ease, box-shadow .15s ease, background .15s ease;"
+                onmouseover="this.style.background='#00575c'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 12px 22px rgba(1,105,111,.24)'"
+                onmouseout="this.style.background='#01696f'; this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 18px rgba(1,105,111,.18)'">
+                Expert Insights
+                <span aria-hidden="true" style="font-size:16px; line-height:1;">→</span>
+              </a>
+              <a href="#calendly-book" style="font-size:14px; color:#01696f; text-decoration:none; font-weight:600;">Or
+                go
+                back to the discovery call</a>
+            </div>
+          </div>
+
+          <div style="margin-top:22px; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px;">
+            <div style="background:#ffffff; border:1px solid rgba(1,105,111,.12); border-radius:16px; padding:16px;">
+              <div style="font-weight:700; margin-bottom:6px; color:#1f1f1f;">Cloud Security</div>
+              <div style="font-size:14px; line-height:1.6; color:#5a564d;">Practical guidance on AWS security, IAM, and
+                reducing operational risk.</div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(1,105,111,.12); border-radius:16px; padding:16px;">
+              <div style="font-weight:700; margin-bottom:6px; color:#1f1f1f;">PCI & Compliance</div>
+              <div style="font-size:14px; line-height:1.6; color:#5a564d;">How tokenization, controls, and scoping
+                decisions affect real compliance work.</div>
+            </div>
+            <div style="background:#ffffff; border:1px solid rgba(1,105,111,.12); border-radius:16px; padding:16px;">
+              <div style="font-weight:700; margin-bottom:6px; color:#1f1f1f;">AI Governance</div>
+              <div style="font-size:14px; line-height:1.6; color:#5a564d;">Thoughts on safe GenAI adoption, policy, and
+                secure-by-design architecture.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr>
+    <h1 id="prices">Prices</h1>
+    <p style="color: #121212; padding-left: 10%;">
+      <b>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Details</th>
+                <th>Price (USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Initial Discovery Call</td>
+                <td>30-minute qualification call to assess fit and requirements</td>
+                <td>Free</td>
+              </tr>
+              <tr>
+                <td>Migration Readiness Assessment</td>
+                <td>Security-focused gap analysis & cloud migration roadmap. Workshop + report + strategy call.</td>
+                <td>From USD 3,500</td>
+              </tr>
+              <tr>
+                <td>Cloud Security Audit</td>
+                <td>IAM, storage, and threat detection review with written findings report</td>
+                <td>From USD 5,000</td>
+              </tr>
+              <tr>
+                <td>Cloud Architecture & Design Review</td>
+                <td>Review and design of secure, scalable AWS architecture (networking, IAM, data, resiliency, cost),
+                  with diagrams and implementation recommendations</td>
+                <td>From USD 7,000</td>
+              </tr>
+              <tr>
+                <td>Secure Cloud Data Migration</td>
+                <td>Planning and execution of secure data migration to AWS or multi-cloud environments, including access
+                  controls, encryption, integrity checks, and cutover support.</td>
+                <td>From USD 7,500</td>
+              </tr>
+              <tr>
+                <td>Compliance Readiness Assessment</td>
+                <td>SOC 2 / ISO 27001 / GDPR cloud compliance review</td>
+                <td>From USD 8,000</td>
+              </tr>
+              <tr>
+                <td>End-to-End Cloud Security Programme</td>
+                <td>Audit + fixes + 90-day hardening roadmap</td>
+                <td>From USD 15,000</td>
+              </tr>
+              <tr>
+                <td>Monthly Cloud Security Advisory Retainer</td>
+                <td>Ongoing advisory and monitoring, up to 20 hrs/month</td>
+                <td>From USD 3,000/month</td>
+              </tr>
+              <tr>
+                <td colspan="3" style="padding-top: 1rem; font-weight: 700;">
+                  <b>AI Security &amp; Governance Services</b>
+                </td>
+              </tr>
+              <tr>
+                <td>GenAI Security & Data Protection Assessment</td>
+                <td>Map GenAI usage, find data leaks & prompt injection risks, deliver prioritized fixes aligned with
+                  NIST AI RMF</td>
+                <td>From USD 6,000</td>
+              </tr>
+              <tr>
+                <td>AI Use Policy & Governance Starter Pack</td>
+                <td>AI acceptable-use policy, vendor approval workflow, and ownership model aligned with global AI
+                  regulations</td>
+                <td>From USD 4,000</td>
+              </tr>
+              <tr>
+                <td>Cloud & AI Architecture Hardening Review</td>
+                <td>Secure-by-design review of LLMs, vector stores, APIs, and data pipelines with IAM, encryption, and
+                  monitoring controls</td>
+                <td>From USD 6,000</td>
+              </tr>
+              <tr>
+                <td>AI Security & Governance Advisor (Retainer)</td>
+                <td>Monthly advisory for CTO/CISO/GC on new AI use cases, vendors, and regulations with policy updates
+                </td>
+                <td>From USD 3,000/month</td>
+              </tr>
+              <tr>
+                <td>48-Hour GenAI Risk Snapshot</td>
+                <td>Fast workshop + report with top 5 AI risks and 3 fastest fixes to kickstart your AI security program
+                </td>
+                <td>USD 1,500</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </b>
+    </p>
+    <hr>
+    <div class="section">
+      <h2>Certified By</h2>
+      <div class="carousel">
+        <div class="carousel-inner" id="carouselInner">
+          <div class="carousel-item">
+            <img src="aws_logo.png" alt="Client 0 Logo">
+          </div>
+          <div class="carousel-item">
+            <img src="oracle-logo.png" alt="Client 1 Logo">
+          </div>
+          <div class="carousel-item">
+            <img src="github-logo.png" alt="Client 2 Logo">
+          </div>
+          <div class="carousel-item">
+            <img src="microsoft-logo.png" alt="Client 2 Logo">
+          </div>
+          <div class="carousel-item">
+            <img src="isc2-logo.png" alt="Client 2 Logo">
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button onclick="moveSlide(-1)">&lt;</button>
+          <button onclick="moveSlide(1)">&gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentSlide = 0;
+
+      function moveSlide(direction) {
+        const carouselInner = document.getElementById('carouselInner');
+        const items = document.querySelectorAll('.carousel-item');
+        currentSlide = (currentSlide + direction + items.length) % items.length;
+        carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+    </script>
+    <hr>
+    <h1><b>How does it work?</b></h1>
+    <h2 style="color: #007BFF; font-style: italic;">
+      Flexible payments: Escrow, Wise, invoice (net-30), or bank wire
+    </h2>
+    <p style="color: #666; line-height: 1.6; max-width: 800px; margin: 1rem auto;">
+      <strong>Escrow:</strong> Secure milestones—funds held until approved (most popular).<br>
+      <strong>Fast/low‑cost:</strong> Wise transfers.<br>
+      <strong>Established firms:</strong> Net-30 invoicing available.<br>
+    </p>
+
+    <p style="color: #28a745; font-weight: 600; text-align: center; margin: 1rem auto; max-width: 800px;">
+      All covered by Hiscox Professional Indemnity insurance (£2M).
+    </p>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">What is escrow and how does it work?</div>
+        <div class="faq-answer">Escrow is a secure payment method where the client funds a project in advance, but
+          the
+          money is held by a third party until agreed-upon milestones or the final project is completed. This
+          ensures
+          both parties are protected: the client is assured the work will be done before payment is released, and
+          the
+          freelancer is assured they will be paid once the work is completed to satisfaction.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What happens if there is a dispute over the work completed?</div>
+        <div class="faq-answer">If a dispute arises, both the client and the freelancer can present their case to
+          the
+          escrow service or a neutral mediator (if applicable). The funds will be held in escrow until the issue is
+          resolved, ensuring fair treatment for both sides. We will aim for clear communication and regular updates
+          to
+          avoid misunderstandings and resolve issues quickly.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How do we ensure the project is completed on time?</div>
+        <div class="faq-answer">We agree on clear project milestones and deadlines before starting the work. Regular
+          progress updates will be shared throughout the development process, and if any delays are anticipated,
+          I’ll
+          notify you well in advance. This keeps the project on track and allows for adjustments if needed.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What happens if the project requirements change mid-way?</div>
+        <div class="faq-answer">If the scope of the project changes, I will provide an updated estimate of the time
+          and
+          cost required. We can amend the project milestones accordingly. Any new requirements will be added to the
+          escrow agreement to ensure clarity on both sides.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How do you ensure the quality of the work?</div>
+        <div class="faq-answer">We ensure quality through rigorous processes, peer reviews, compliance checklists, and
+          client feedback loops. Every deliverable passes a final quality gate before handover.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What happens if the project takes longer than expected?</div>
+        <div class="faq-answer">We will set realistic timelines and define project milestones upfront. If any delays
+          are
+          foreseen, I will communicate this immediately and work with you to adjust timelines or expectations. If
+          the
+          delay is caused by me, I’ll make it a priority to complete the work as soon as possible.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How do you handle intellectual property and confidentiality?</div>
+        <div class="faq-answer">I respect your privacy and the confidentiality of your project. Any intellectual
+          property (IP) created during the course of our collaboration will be transferred to you once the project
+          is
+          complete and payment has been made. I’m happy to sign an NDA (Non-Disclosure Agreement) if necessary.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How do you charge for the project?</div>
+        <div class="faq-answer">Prices are mentioned above in the <a href="#prices">prices</a> section. We could agree
+          on
+          payments released through escrow as key deliverables are completed.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Do you offer support after the project is completed?</div>
+        <div class="faq-answer">Yes, I offer post-project support. Ongoing support can be arranged on a
+          retainer basis or as an hourly rate for any additional work that arises after the project is finished.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How do we communicate during the project?</div>
+        <div class="faq-answer">I prefer to maintain open lines of communication through your preferred channels,
+          whether that's email, Slack, or project management tools like Trello or Jira. I ensure timely responses to
+          any
+          inquiries or feedback. Regular check-ins and progress reports can be scheduled to keep you updated.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What if I’m not satisfied with the work?</div>
+        <div class="faq-answer">Your satisfaction is my priority. If you're not happy with the work at any point, we
+          can
+          discuss your concerns, make revisions, or clarify any misunderstandings. If the issue cannot be resolved,
+          funds in escrow will be returned to you (as per the agreement terms), ensuring fair treatment for both
+          sides.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Are your services insured?</div>
+        <div class="faq-answer">Yes, all services are covered by Professional Indemnity (PI) insurance with Hiscox, up
+          to £2M GBP. This protects against cyber incidents resulting from errors or omissions.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Can I terminate the project early?</div>
+        <div class="faq-answer">Yes, if you need to terminate the project early, we can do so. However, any
+          completed
+          work will be delivered, and payment will be made for the milestones that have been met. If the termination
+          is
+          due to non-performance or issues on my end, we can discuss a fair resolution through the escrow process.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Do you work with clients in different time zones?</div>
+        <div class="faq-answer">Yes, I am flexible and can accommodate different time zones. I strive to maintain
+          clear
+          communication and will adjust my working hours to ensure that deadlines and milestones are met.</div>
+      </div>
+
+    </div>
+
+    <div class="socials-container" title="Socials">
+      <h3><b>Socials</b></h3>
+      <!-- YouTube Icon -->
+      <a href="https://www.youtube.com/channel/UCvFgWJTzfK_Hpjc1pXWwLfg" target="_blank">
+        <img class="social-icon" src="youtube-icon.png" alt="YouTube" style="width: 50px; height: 50px;">
+        <i class="fas fa-external-link-alt"></i>
+      </a>
+
+      <!-- TikTok Icon -->
+      <a href="https://www.tiktok.com/@strange.developer" target="_blank">
+        <img class="social-icon" src="tiktok-icon.png" alt="TikTok" style="width: 50px; height: 50px;">
+        <i class="fas fa-external-link-alt"></i>
+      </a>
+    </div>
+    <!-- <hr> -->
+
+    <!--
+        <h2><b>For Donations!</b></h2>
+    <p><b>Crypto Donations</b></p>
+    -->
+
+    <div class="socials-container" title="Newsletter">
+      <h3><b>Subscribe to my newsletter to receive updates, trends, tips, and hints from the experts.</b></h3>
+      <a href="https://newsletter.mousa-cloud.com/subscription/form" target="_blank">
+        <img class="social-icon" src="news.png" alt="Newsletter Form" style="width: 50px; height: 50px;">
+        <i class="fas fa-external-link-alt"></i>
+      </a>
+    </div>
+
+    <script>
+      function copyToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        alert('Address copied to clipboard: ' + text);
+      }
+    </script>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal" style="display: none;">
+      <!-- Modal Content -->
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="qrcodeContainer"></div>
+      </div>
+    </div>
+    <hr>
+    </p>
+
+    <!-- Calendly inline widget begin -->
+    <div id="calendly-book" class="calendly-inline-widget"
+      data-url="https://calendly.com/contact-mousa-cloud-consulting/30min" style="min-width:320px;height:700px;"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    <!-- Calendly inline widget end -->
+
+
+    <div id="cookie-banner" style="position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;
+            padding:1rem;z-index:9999;display:none;font-size:0.9rem;">
+      <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;
+              gap:0.75rem;align-items:center;">
+        <p style="flex:1;margin:0;">
+          Essential fraud protection (TrafficGuard) runs by default to block bots and click fraud.
+          Non-essential analytics & ads (Google, TikTok) only load if you consent below. See our
+          <a href="privacy-policy.html" style="color:#4ea3ff;">Privacy Policy</a>.
+        </p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button id="cookie-reject" style="background:#444;color:#fff;border:none;padding:0.5rem 1rem;
+                     border-radius:4px;cursor:pointer;">
+            Reject non‑essential
+          </button>
+          <button id="cookie-accept" style="background:#007bff;color:#fff;border:none;padding:0.5rem 1rem;
+                     border-radius:4px;cursor:pointer;">
+            Accept all
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+
+    <script src="cookie-consent.js"></script>
+
+    <script>
+      fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('footer-placeholder').outerHTML = data;
+        });
+    </script>
+
+
+    <div id="footer-placeholder"></div>
+
+</body>
+
+<script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+
+<script>
+
+  // Function to close the modal
+  function closeModal() {
+    var modalContainer = document.getElementById('modalContainer');
+    modalContainer.style.display = 'none';
+
+    var qrcodeContainer = document.getElementById('qrcodeContainer');
+    qrcodeContainer.innerHTML = '';
+  }
+
+  document.getElementById('modalContainer').addEventListener('click', function (event) {
+    if (event.target === this) {
+      closeModal();
+    }
+  });
+
+  // When the page loads, make the list items fade in one by one
+  window.onload = function () {
+
+
+
+    const items = document.querySelectorAll('#professions-list li');
+    items.forEach((item, index) => {
+      setTimeout(() => {
+        item.classList.add('show-item');
+      }, index * 300); // Add a delay for each item
+    });
+
+    const services = document.querySelectorAll('#services-list li');
+    services.forEach((item, index) => {
+      setTimeout(() => {
+        item.classList.add('show-item');
+      }, index * 300); // Add a delay for each item
+    });
+  };
+
+
+
+</script>
+
+<script>
+  // Select all FAQ question elements
+  const faqQuestions = document.querySelectorAll('.faq-question');
+
+  // Add click event listeners to each question
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', () => {
+      // Toggle the visibility of the associated answer
+      const answer = question.nextElementSibling;
+      if (answer.style.display === 'block') {
+        answer.style.display = 'none';
+      } else {
+        answer.style.display = 'block';
+      }
+    });
+  });
+</script>
+
+<script>
+  function onMailToClick(event) {
+    icon
+    event.preventDefault();
+
+    // Insert Twitter Event ID
+    twq('event', 'tw-omjy9-oxajj', {
+    });
+    // Optionally trigger the mailto link after the script runs
+    window.location.href = 'mailto:contact@mousa-cloud.com?subject=Project%20Inquiry';
+  }
+</script>
+
+</html>
